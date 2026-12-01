@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <plugins>
+    <plugin>
+      <name>swagger-maven-plugin-jakarta</name>
+      <prefix>swagger</prefix>
+      <artifactId>swagger-maven-plugin-jakarta</artifactId>
+    </plugin>
+    <plugin>
+      <name>swagger-eclipse-transformer-maven-plugin</name>
+      <prefix>transform</prefix>
+      <artifactId>swagger-eclipse-transformer-maven-plugin</artifactId>
+    </plugin>
+  </plugins>
+</metadata>
