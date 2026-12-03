@@ -32,14 +32,20 @@
 <h2>What is in it</h2>
 
 <table>
-<thead><tr><th>Artifact</th><th>Version</th><th>Built from</th></tr></thead>
+<thead><tr><th>Line</th><th>Artifact</th><th>Version</th></tr></thead>
 <tbody>
-<tr><td><code>io.swagger.core.v3:*</code></td><td><code>2.2.57-oas32.1</code></td><td><a href="https://github.com/khayashi4337/swagger-core">khayashi4337/swagger-core</a>, tag <code>v2.2.57-oas32.1</code> (branch <code>oas32-integration</code>)</td></tr>
-<tr><td><code>io.swagger.parser.v3:*</code></td><td><code>2.1.50-oas32.1</code></td><td><a href="https://github.com/khayashi4337/swagger-parser">khayashi4337/swagger-parser</a>, tag <code>v2.1.50-oas32.1</code> (branch <code>oas32-integration</code>)</td></tr>
+<tr><td>Jackson 3 (requires Java 17+)</td><td><code>io.swagger.core.v3:*</code></td><td><code>3.0.1-oas32.1</code></td></tr>
+<tr><td>Jackson 3 (requires Java 17+)</td><td><code>io.swagger.parser.v3:*</code></td><td><code>2.1.50-oas32.2</code></td></tr>
+<tr><td>Jackson 2</td><td><code>io.swagger.core.v3:*</code></td><td><code>2.2.57-oas32.1</code></td></tr>
+<tr><td>Jackson 2</td><td><code>io.swagger.parser.v3:*</code></td><td><code>2.1.50-oas32.1</code></td></tr>
 </tbody>
 </table>
 
-<p>Each <code>oas32-integration</code> branch is the upstream <code>master</code> at the time of the build plus these open pull requests:</p>
+<p>The Jackson 3 builds combine the upstream Jackson 3 branches with the OpenAPI 3.2 pull requests below and additional integration fixes. <code>swagger-parser</code> <code>2.1.50-oas32.2</code> depends on <code>swagger-core</code> <code>3.0.1-oas32.1</code> and uses Jackson <code>3.2.3</code>.</p>
+
+<p>The earlier Jackson 2 builds were made from <a href="https://github.com/khayashi4337/swagger-core">khayashi4337/swagger-core</a>, tag <code>v2.2.57-oas32.1</code> (branch <code>oas32-integration</code>), and <a href="https://github.com/khayashi4337/swagger-parser">khayashi4337/swagger-parser</a>, tag <code>v2.1.50-oas32.1</code> (branch <code>oas32-integration</code>).</p>
+
+<p>The OpenAPI 3.2 support comes from these open pull requests:</p>
 
 <ul>
 <li>swagger-core: <a href="https://github.com/swagger-api/swagger-core/pull/5326">#5326</a> (OpenAPI 3.2 model), <a href="https://github.com/swagger-api/swagger-core/pull/5369">#5369</a> (<code>const: null</code>)</li>
@@ -62,7 +68,7 @@
 &lt;dependency&gt;
   &lt;groupId&gt;io.swagger.parser.v3&lt;/groupId&gt;
   &lt;artifactId&gt;swagger-parser&lt;/artifactId&gt;
-  &lt;version&gt;2.1.50-oas32.1&lt;/version&gt;
+  &lt;version&gt;2.1.50-oas32.2&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
 
 <p>Gradle:</p>
@@ -72,10 +78,10 @@
     maven { url 'https://khayashi4337.github.io/oas32-maven-repo' }
 }
 dependencies {
-    implementation 'io.swagger.parser.v3:swagger-parser:2.1.50-oas32.1'
+    implementation 'io.swagger.parser.v3:swagger-parser:2.1.50-oas32.2'
 }</code></pre>
 
-<p>swagger-parser pulls in the matching swagger-core build (<code>2.2.57-oas32.1</code>) from this repository.</p>
+<p>swagger-parser pulls in the matching Jackson 3 swagger-core build (<code>3.0.1-oas32.1</code>) from this repository. If you need the Jackson 2 line instead, use swagger-parser <code>2.1.50-oas32.1</code>, which pulls in swagger-core <code>2.2.57-oas32.1</code>.</p>
 
 <h2>License</h2>
 

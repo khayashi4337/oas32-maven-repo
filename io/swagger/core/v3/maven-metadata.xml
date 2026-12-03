@@ -2,9 +2,9 @@
 <metadata>
   <plugins>
     <plugin>
-      <name>swagger-maven-plugin-jakarta</name>
+      <name>swagger-maven-plugin</name>
       <prefix>swagger</prefix>
-      <artifactId>swagger-maven-plugin-jakarta</artifactId>
+      <artifactId>swagger-maven-plugin</artifactId>
     </plugin>
     <plugin>
       <name>swagger-eclipse-transformer-maven-plugin</name>
