@@ -2,7 +2,7 @@
 
 This is a Maven repository with **unofficial** builds of [swagger-core](https://github.com/swagger-api/swagger-core), [swagger-parser](https://github.com/swagger-api/swagger-parser) and [springdoc-openapi](https://github.com/springdoc/springdoc-openapi) that can read and write OpenAPI 3.2 documents.
 
-It is a stopgap. The OpenAPI 3.2 support in these builds comes from pull requests that are open upstream but not merged yet. When swagger-core and swagger-parser release OpenAPI 3.2 support, use the official releases and stop using this repository.
+It is a stopgap. The OpenAPI 3.2 support in these builds comes from pull requests that are open upstream but not merged yet. When swagger-core and swagger-parser release OpenAPI 3.2 support, use the official releases for new work. The pinned builds published here (including the springdoc `3.2.1-oas32.1` line, which has no upstream counterpart) will remain available so existing builds stay resolvable.
 
 These builds are not made, reviewed or supported by SmartBear or the swagger-api maintainers. Please do not report problems with them to the upstream projects; open an issue in this repository instead.
 
@@ -29,9 +29,27 @@ The group IDs, artifact IDs and package names are the same as upstream, so these
 
 ## springdoc-openapi builds
 
-`org.springdoc:*` `3.2.1-oas32.1` is a build of springdoc-openapi 3.2.1 (upstream commit `4951052`) plus OpenAPI 3.2 output and QUERY method support, made from [khayashi4337/springdoc-openapi](https://github.com/khayashi4337/springdoc-openapi), branch `oas32`. To emit OpenAPI 3.2 documents, set `springdoc.api-docs.version=openapi_3_2`. QUERY handlers (`@RequestMapping(method = RequestMethod.QUERY)` or a composed annotation) are then emitted as `query` operations. The default output (3.1) is unchanged. These artifacts depend on the `io.swagger.core.v3` `3.0.1-oas32.1` builds in this repository.
+`org.springdoc:*` `3.2.1-oas32.1` is a build of springdoc-openapi 3.2.1 (upstream commit `4951052`) plus OpenAPI 3.2 output and QUERY method support, made from [khayashi4337/springdoc-openapi](https://github.com/khayashi4337/springdoc-openapi), branch `oas32` (commit `ca7f4d3`). To emit OpenAPI 3.2 documents, set `springdoc.api-docs.version=openapi_3_2`. QUERY handlers (`@RequestMapping(method = RequestMethod.QUERY)` or a composed annotation) are then emitted as `query` operations. The default output (3.1) is unchanged. These artifacts depend on the `io.swagger.core.v3` `3.0.1-oas32.1` builds in this repository.
 
 Known limitations: QUERY in `@Callback` operations is not supported; `@RequestMapping` without an explicit method does not imply QUERY; builds based on swagger-core `3.0.1` may order tags differently from `3.0.0`-based output.
+
+## Using the springdoc build
+
+```xml
+<dependency>
+  <groupId>org.springdoc</groupId>
+  <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+  <version>3.2.1-oas32.1</version>
+</dependency>
+```
+
+Then enable OpenAPI 3.2 output:
+
+```
+springdoc.api-docs.version=openapi_3_2
+```
+
+Requires Spring Boot 4.x (Spring Framework 7) and Java 17+. With the default settings (no `api-docs.version` property), output stays at OpenAPI 3.1 as before.
 
 ## How to use it
 
