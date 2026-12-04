@@ -1,6 +1,6 @@
-# OpenAPI 3.2 builds of swagger-core and swagger-parser (unofficial)
+# OpenAPI 3.2 builds of swagger-core, swagger-parser and springdoc-openapi (unofficial)
 
-This is a Maven repository with **unofficial** builds of [swagger-core](https://github.com/swagger-api/swagger-core) and [swagger-parser](https://github.com/swagger-api/swagger-parser) that can read OpenAPI 3.2 documents.
+This is a Maven repository with **unofficial** builds of [swagger-core](https://github.com/swagger-api/swagger-core), [swagger-parser](https://github.com/swagger-api/swagger-parser) and [springdoc-openapi](https://github.com/springdoc/springdoc-openapi) that can read and write OpenAPI 3.2 documents.
 
 It is a stopgap. The OpenAPI 3.2 support in these builds comes from pull requests that are open upstream but not merged yet. When swagger-core and swagger-parser release OpenAPI 3.2 support, use the official releases and stop using this repository.
 
@@ -12,6 +12,7 @@ These builds are not made, reviewed or supported by SmartBear or the swagger-api
 |---|---|---|
 | Jackson 3 (requires Java 17+) | `io.swagger.core.v3:*` | `3.0.1-oas32.1` |
 | Jackson 3 (requires Java 17+) | `io.swagger.parser.v3:*` | `2.1.50-oas32.2` |
+| springdoc (Jackson 3 / Spring Boot 4.x) | `org.springdoc:*` | `3.2.1-oas32.1` |
 | Jackson 2 | `io.swagger.core.v3:*` | `2.2.57-oas32.1` |
 | Jackson 2 | `io.swagger.parser.v3:*` | `2.1.50-oas32.1` |
 
@@ -25,6 +26,12 @@ The OpenAPI 3.2 support comes from these open pull requests:
 - swagger-parser: [#2401](https://github.com/swagger-api/swagger-parser/pull/2401) (recognize 3.2 version strings), [#2402](https://github.com/swagger-api/swagger-parser/pull/2402) (bind the 3.2 fields), [#2413](https://github.com/swagger-api/swagger-parser/pull/2413) (`const: null` test)
 
 The group IDs, artifact IDs and package names are the same as upstream, so these builds replace the official ones. Do not put both on the same classpath.
+
+## springdoc-openapi builds
+
+`org.springdoc:*` `3.2.1-oas32.1` is a build of springdoc-openapi 3.2.1 (upstream commit `4951052`) plus OpenAPI 3.2 output and QUERY method support, made from [khayashi4337/springdoc-openapi](https://github.com/khayashi4337/springdoc-openapi), branch `oas32`. To emit OpenAPI 3.2 documents, set `springdoc.api-docs.version=openapi_3_2`. QUERY handlers (`@RequestMapping(method = RequestMethod.QUERY)` or a composed annotation) are then emitted as `query` operations. The default output (3.1) is unchanged. These artifacts depend on the `io.swagger.core.v3` `3.0.1-oas32.1` builds in this repository.
+
+Known limitations: QUERY in `@Callback` operations is not supported; `@RequestMapping` without an explicit method does not imply QUERY; builds based on swagger-core `3.0.1` may order tags differently from `3.0.0`-based output.
 
 ## How to use it
 
